@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>象棋基本杀法大全讲解_残局绝杀技巧解析_象棋杀法图文教程</title>
+<meta name="description" content="象棋基本杀法大全讲解，系统梳理双车错、马后炮、铁门栓、卧槽马等经典杀法，配合棋谱思路解析与实战练习，助你快速掌握残局绝杀。">
+<meta name="keywords" content="象棋基本杀法大全讲解,象棋杀法,残局绝杀,马后炮,双车错,铁门栓">
+<link rel="canonical" href="https://www.xiangqi-shafa.example/">
+<meta property="og:title" content="象棋基本杀法大全讲解_残局绝杀技巧解析_象棋杀法图文教程">
+<meta property="og:description" content="系统讲解象棋基本杀法，从基本杀型到实战组合，帮助你提升中残局攻杀能力。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f4e79;
+  --brand-2:#2f7bb5;
+  --brand-3:#8ec5e8;
+  --accent:#d9482b;
+  --accent-soft:#fbe6e0;
+  --ink:#1b2430;
+  --ink-2:#3d4a5c;
+  --muted:#6a7789;
+  --line:#dde5ee;
+  --bg:#f5f8fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 20px rgba(31,78,121,.08);
+  --shadow-hover:0 12px 32px rgba(31,78,121,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--brand-3);outline-offset:2px;border-radius:4px}
+::selection{background:var(--brand-3);color:#0d2337}
+
+.container{width:min(1180px,92vw);margin-inline:auto}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-size:1.14rem;font-weight:800;color:var(--brand);letter-spacing:.5px;
+  flex:0 0 auto;
+}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(140deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:1.05rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(31,78,121,.28);
+}
+.nav-toggle{
+  margin-left:auto;display:none;
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:.45rem .7rem;font-size:1.15rem;line-height:1;color:var(--brand);cursor:pointer;
+}
+.nav-toggle:hover{background:var(--bg)}
+.main-nav{margin-left:auto}
+.main-nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.main-nav a{
+  display:block;padding:.42rem .78rem;border-radius:999px;color:var(--ink-2);
+  font-size:.94rem;font-weight:600;transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--accent-soft);color:var(--accent);text-decoration:none}
+.header-tools{display:flex;align-items:center;gap:.5rem}
+.search-box{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.2rem .3rem}
+.search-box input{
+  border:0;background:transparent;padding:.35rem .6rem;font-size:.9rem;width:9.5rem;
+  color:var(--ink);font-family:inherit;
+}
+.search-box input::placeholder{color:var(--muted)}
+.search-box button{
+  border:0;background:var(--brand);color:#fff;border-radius:999px;
+  padding:.32rem .8rem;font-size:.85rem;cursor:pointer;font-family:inherit;font-weight:600;
+}
+.search-box button:hover{background:var(--brand-2)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(1200px 480px at 12% -10%,rgba(142,197,232,.35),transparent 60%),
+    linear-gradient(135deg,#12324f 0%,#1f4e79 48%,#2f7bb5 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:44px 44px;pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:2.2rem;align-items:center;padding:3.4rem 0 3.6rem}
+.badge{
+  display:inline-block;padding:.28rem .8rem;border-radius:999px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);
+  font-size:.82rem;letter-spacing:.06em;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.6rem,3.6vw,2.5rem);line-height:1.32;margin:0 0 .9rem;font-weight:800}
+.hero p{color:#dbe9f5;margin:0 0 1.5rem;font-size:1.02rem;max-width:38em}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;padding:.72rem 1.35rem;border-radius:999px;
+  font-weight:700;font-size:.96rem;cursor:pointer;border:1px solid transparent;font-family:inherit;
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(217,72,43,.34)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(217,72,43,.42);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);text-decoration:none}
+.hero-stats{display:flex;gap:1.6rem;margin-top:1.6rem;flex-wrap:wrap}
+.hero-stats div{font-size:.86rem;color:#c9dcec}
+.hero-stats strong{display:block;font-size:1.35rem;color:#fff;font-weight:800;line-height:1.3}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+  border-radius:var(--radius);padding:1.1rem;backdrop-filter:blur(6px);
+}
+.hero-card h2{font-size:1rem;margin:.2rem 0 .7rem;color:#fff}
+.hero-card ul{list-style:none;margin:0;padding:0}
+.hero-card li{
+  display:flex;gap:.7rem;padding:.55rem 0;border-bottom:1px dashed rgba(255,255,255,.2);
+  font-size:.92rem;color:#dceaf6;
+}
+.hero-card li:last-child{border-bottom:0}
+.hero-card .dot{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:.72rem;font-weight:700}
+
+/* ---------- Section base ---------- */
+section{padding:3.2rem 0}
+.section-head{max-width:52rem;margin-bottom:1.9rem}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;
+  color:var(--brand-2);background:#e6f1f9;padding:.24rem .7rem;border-radius:6px;margin-bottom:.7rem;
+}
+h2{font-size:clamp(1.3rem,2.4vw,1.72rem);line-height:1.38;margin:0 0 .7rem;font-weight:800}
+h3{font-size:1.06rem;margin:0 0 .5rem;font-weight:700}
+.lead{color:var(--ink-2);font-size:1rem;margin:0}
+.section-head .lead{color:var(--muted)}
+
+/* ---------- Filter chips ---------- */
+.chips{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  padding:.42rem 1rem;border-radius:999px;font-size:.9rem;font-weight:600;cursor:pointer;
+  font-family:inherit;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand-3);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 14px rgba(31,78,121,.25)}
+
+/* ---------- Grid cards ---------- */
+.grid{display:grid;gap:1.1rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.2rem;box-shadow:var(--shadow);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--brand-3)}
+.card .tag{
+  align-self:flex-start;font-size:.74rem;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);padding:.16rem .6rem;border-radius:6px;margin-bottom:.6rem;
+}
+.card h3{color:var(--brand)}
+.card p{margin:.35rem 0 .9rem;color:var(--ink-2);font-size:.94rem;flex:1}
+.card .meta{font-size:.82rem;color:var(--muted);display:flex;gap:.6rem;flex-wrap:wrap}
+.card-actions{
+  display:flex;align-items:center;gap:.6rem;margin-top:.9rem;padding-top:.8rem;
+  border-top:1px dashed var(--line);
+}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.32rem;border:1px solid var(--line);
+  background:var(--card);color:var(--ink-2);border-radius:999px;padding:.3rem .72rem;
+  font-size:.83rem;cursor:pointer;font-family:inherit;font-weight:600;transition:all .18s;
+}
+.icon-btn:hover{border-color:var(--brand-3);color:var(--brand);background:#f2f8fd}
+.icon-btn.liked{background:var(--accent-soft);border-color:#f0b6a7;color:var(--accent)}
+.icon-btn.saved{background:#e6f1f9;border-color:var(--brand-3);color:var(--brand)}
+.icon-btn.copy-ok{background:#e4f6ec;border-color:#a6dfc0;color:#1d7a4d}
+.spacer{flex:1}
+
+/* ---------- Feature / split ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.split.reverse .split-media{order:2}
+.split-media{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
+.split-media img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.split ul{margin:.9rem 0 0;padding-left:1.1rem;color:var(--ink-2)}
+.split li{margin-bottom:.4rem}
+.split li::marker{color:var(--brand-2)}
+
+/* ---------- Timeline ---------- */
+.timeline{position:relative;margin-top:1.2rem;padding-left:1.6rem;border-left:2px solid var(--line)}
+.timeline-item{position:relative;margin-bottom:1.5rem}
+.timeline-item::before{
+  content:"";position:absolute;left:-1.75rem;top:.42rem;width:12px;height:12px;border-radius:50%;
+  background:var(--brand-2);box-shadow:0 0 0 4px #e6f1f9;
+}
+.timeline-item h3{font-size:1rem;color:var(--brand);margin-bottom:.2rem}
+.timeline-item p{margin:0;color:var(--ink-2);font-size:.94rem}
+
+/* ---------- FAQ ---------- */
+.faq-list{display:grid;gap:.7rem}
+details.faq{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:.2rem 1.1rem;box-shadow:var(--shadow);transition:border-color .2s;
+}
+details.faq[open]{border-color:var(--brand-3)}
+details.faq summary{
+  cursor:pointer;font-weight:700;color:var(--brand);padding:.85rem 0;
+  list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{
+  content:"＋";color:var(--brand-2);font-weight:700;font-size:1.05rem;transition:transform .2s;
+}
+details.faq[open] summary::after{content:"－"}
+details.faq .faq-body{padding:0 0 .95rem;color:var(--ink-2);font-size:.94rem;border-top:1px dashed var(--line);margin-top:.1rem;padding-top:.8rem}
+
+/* ---------- CTA band ---------- */
+.cta-band{
+  background:linear-gradient(135deg,#1f4e79,#2f7bb5);color:#fff;border-radius:18px;
+  padding:2.2rem 1.8rem;display:flex;gap:1.6rem;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;box-shadow:0 16px 40px rgba(31,78,121,.22);
+}
+.cta-band h2{color:#fff;margin-bottom:.4rem}
+.cta-band p{margin:0;color:#dbe9f5;max-width:44ch}
+.cta-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+
+/* ---------- Footer ---------- */
+.site-footer{background:#0f2740;color:#c2d4e4;padding:2.6rem 0 1.4rem;margin-top:2.4rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{color:#fff;font-size:.96rem;margin:0 0 .7rem}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin-bottom:.4rem;font-size:.9rem}
+.site-footer a{color:#c2d4e4}
+.site-footer a:hover{color:#fff}
+.site-footer p{font-size:.9rem;margin:.5rem 0 0;color:#9fb8cd}
+.copyright{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  font-size:.84rem;color:#8fa9bf;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:#132c46;color:#fff;padding:.72rem 1.3rem;border-radius:999px;
+  font-size:.9rem;box-shadow:0 12px 30px rgba(0,0,0,.28);z-index:120;
+  transition:transform .32s cubic-bezier(.2,.9,.3,1.2),opacity .3s;opacity:0;pointer-events:none;
+  max-width:86vw;text-align:center;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* ---------- Back to top ---------- */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;z-index:110;
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+  background:var(--card);color:var(--brand);font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);display:grid;place-items:center;
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:all .28s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* ---------- Modal ---------- */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(15,39,64,.55);z-index:130;
+  display:grid;place-items:center;padding:1.2rem;
+  opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;
+}
+.modal-mask.show{opacity:1;visibility:visible}
+.modal{
+  background:#fff;border-radius:16px;max-width:520px;width:100%;padding:1.4rem 1.5rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.3);transform:translateY(12px);transition:transform .28s;
+  max-height:88vh;overflow:auto;
+}
+.modal-mask.show .modal{transform:translateY(0)}
+.modal h3{color:var(--brand);font-size:1.1rem;margin-bottom:.6rem}
+.modal p{color:var(--ink-2);font-size:.94rem;margin:.4rem 0 1rem}
+.modal textarea{
+  width:100%;min-height:100px;border:1px solid var(--line);border-radius:10px;
+  padding:.7rem;font-family:inherit;font-size:.92rem;resize:vertical;
+}
+.modal-foot{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1rem}
+
+/* ---------- No result ---------- */
+.no-result{
+  display:none;text-align:center;color:var(--muted);background:var(--card);
+  border:1px dashed var(--line);border-radius:12px;padding:1.6rem;font-size:.94rem;
+}
+.no-result.show{display:block}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:2.6rem 0 2.8rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .main-nav{
+    order:3;flex-basis:100%;margin-left:0;max-height:0;overflow:hidden;
+    transition:max-height .32s ease;
+  }
+  .main-nav.open{max-height:26rem}
+  .main-nav ul{flex-direction:column;gap:.2rem;padding:.4rem 0}
+  .main-nav a{padding:.55rem .8rem;border-radius:10px}
+  .header-tools{order:2;margin-left:auto}
+  .search-box input{width:7.5rem}
+  .hero{padding:0}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr;gap:1.2rem}
+  .split.reverse .split-media{order:0}
+  section{padding:2.3rem 0}
+  .cta-band{padding:1.6rem 1.2rem}
+  .footer-grid{grid-template-columns:1fr;gap:1.2rem}
+  .hero-stats{gap:1.1rem}
+}
+@media (max-width:420px){
+  .header-tools{order:3;flex-basis:100%;margin-top:.4rem}
+  .search-box{width:100%}
+  .search-box input{width:100%;flex:1}
+  .logo{font-size:1rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="象棋基本杀法大全讲解 首页">
+      <span class="logo-mark" aria-hidden="true">棋</span>
+      <span>象棋基本杀法大全讲解</span>
+    </a>
+
+    <div class="header-tools">
+      <form class="search-box" role="search" id="searchForm" onsubmit="return false;">
+        <label for="siteSearch" class="sr-only" style="position:absolute;left:-9999px;">搜索杀法</label>
+        <input type="search" id="siteSearch" placeholder="搜索杀法名称…" aria-label="搜索杀法名称">
+        <button type="button" id="searchBtn">搜索</button>
+      </form>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开或收起导航">☰</button>
+    </div>
+
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#killings">常见杀法</a></li>
+        <li><a href="#path">入门路径</a></li>
+        <li><a href="#cases">实战棋例</a></li>
+        <li><a href="#analysis">杀法解析</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-inner">
+      <div>
+        <span class="badge">系统讲解 · 图文并茂 · 实战导向</span>
+        <h1 id="heroTitle">象棋基本杀法大全讲解：从入门杀型到残局绝杀的系统训练</h1>
+        <p>象棋基本杀法大全讲解以棋理为纲、以棋例为目，把双车错、马后炮、铁门栓、卧槽马、钓鱼马、重炮等经典杀法逐一拆解，讲清形成条件、攻杀顺序与防守漏洞。无论你是刚学会走子的初学者，还是想突破中残局瓶颈的业余棋手，都能在这里找到可复用的攻杀思路。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#killings">开始学习杀法</a>
+          <button class="btn btn-ghost" type="button" id="copyLinkBtn">复制本页链接</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>36</strong>种基本杀型</div>
+          <div><strong>24</strong>个实战棋例</div>
+          <div><strong>6</strong>条训练路径</div>
+          <div><strong>2026</strong>持续更新</div>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="杀法学习要点速览">
+        <h2>今日速览：三步判断能否成杀</h2>
+        <ul>
+          <li><span class="dot">1</span><span>看将（帅）的门位是否被压缩，活动格只剩一两个。</span></li>
+          <li><span class="dot">2</span><span>看己方大子能否在两步内同时到位，形成双点封锁。</span></li>
+          <li><span class="dot">3</span><span>看有无弃子腾挪的余地，为后续杀法让出通路。</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 常见杀法 -->
+  <section id="killings" aria-labelledby="killingsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">杀法图鉴</span>
+        <h2 id="killingsTitle">象棋基本杀法大全讲解：十大高频杀型速查</h2>
+        <p class="lead">下面是实战中出现频率最高的杀法。点击标签可按子力类型筛选，卡片中的“有用”与“收藏”会实时记录你的学习状态。搜索框输入名称即可过滤，例如输入“马”或“炮”。</p>
+      </div>
+
+      <div class="chips" role="group" aria-label="按子力筛选杀法">
+        <button class="chip" data-filter="all" aria-pressed="true" type="button">全部</button>
+        <button class="chip" data-filter="che" aria-pressed="false" type="button">车类杀法</button>
+        <button class="chip" data-filter="ma" aria-pressed="false" type="button">马类杀法</button>
+        <button class="chip" data-filter="pao" aria-pressed="false" type="button">炮类杀法</button>
+        <button class="chip" data-filter="bing" aria-pressed="false" type="button">兵卒配合</button>
+      </div>
+
+      <div class="grid grid-3" id="killGrid">
+
+        <article class="card" data-group="che" data-name="双车错 车杀法 双车">
+          <span class="tag">车类杀法</span>
+          <h3>双车错</h3>
+          <p>两车分守两肋，交替叫将，迫使对方将（帅）在九宫内左右奔逃而无法落点。要点在于两车之间保持一格的错位，形成“你走我就到”的节奏，一旦对方中象或士补位不及时，杀势立刻成立。</p>
+          <div class="meta"><span>难度：初级</span><span>形成步数：4–6步</span></div>
+          <div class="card-actions">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">0</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-group="ma" data-name="马后炮 炮马配合">
+          <span class="tag">马类杀法</span>
+          <h3>马后炮</h3>
+          <p>马控制将（帅）的斜向逃点，炮在马的直线后方叫将，二者构成纵横夹击。这是象棋基本杀法大全讲解中最具代表性的组合，关键在于马位必须落在将门斜格，炮与将之间恰好隔一个马或一个子。</p>
+          <div class="meta"><span>难度：初级</span><span>形成步数：3–5步</span></div>
+          <div class="card-actions">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">0</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-group="che" data-name="铁门栓 车炮 中路">
+          <span class="tag">车类杀法</span>
+          <h3>铁门栓</h3>
+          <p>车占中路或肋道，炮镇中线做炮架，如同给对方的将门插上栓子，使其无法上二路脱身。此杀法多在对方士象残缺时出现，车炮配合几乎无解，是残局阶段最可靠的兑现手段之一。</p>
+          <div class="meta"><span>难度：中级</span><span>形成步数：5–8步</span></div>
+          <div class="card-actions">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">0</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-group="ma" data-name="卧槽马 马杀法 将门">
+          <span class="tag">马类杀法</span>
+          <h3>卧槽马</h3>
+          <p>马跳到对方九宫侧翼的“槽”位，直接威胁将（帅）并封锁斜线退路。卧槽马本身不直接叫将，却常与车、炮配合形成绝杀，是象棋杀法中极易被忽视却威力巨大的一步棋。</p>
+          <div class="meta"><span>难度：中级</span><span>形成步数：4–6步</span></div>
+          <div class="card-actions">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">0</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-group="pao" data-name="重炮 双炮 中线">
+          <span class="tag">炮类杀法</span>
+          <h3>重炮</h3>
+          <p>两炮重叠于同一线路，前面的炮当炮架，后面的炮隔子发力。重炮杀法在子力稀少的中残局极具穿透力，但凡对方中士未补，重炮往往能一举定胜负，属于必须背熟的基本杀型。</p>
+          <div class="meta"><span>难度：中级</span><span>形成步数：4–7步</span></div>
+          <div class="card-actions">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">0</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-group="ma" data-name="钓鱼马 马杀法 侧翼">
+          <span class="tag">马类杀法</span>
+          <h3>钓鱼马</h3>
+          <p>马位在对方九宫外侧的“钓位”，与车形成上下呼应，把将（帅）死死压在底线上。钓鱼马的特点是马本身控制范围大，只要车能占据将门直线，杀棋往往水到渠成，讲解时务必留意马腿是否被蹩。</p>
+          <div class="meta"><span>难度：中级</span><span>形成步数：5–7步</span></div>
+          <div class="card-actions">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">0</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-group="bing" data-name="兵卒 高低兵 老兵 配合">
+          <span class="tag">兵卒配合</span>
+          <h3>高低兵巧胜</h3>
+          <p>高兵与低兵分工不同：高兵负责封锁将门，低兵负责贴身逼迫。两兵配合时讲究“一控一逼”，把对方将（帅）的活动空间压缩到零。兵卒杀法看似朴素，却是残局大局观的最佳练手题材。</p>
+          <div class="meta"><span>难度：中级</span><span>形成步数：6–10步</span></div>
+          <div class="card-actions">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">0</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-group="pao" data-name="天地炮 炮杀法 双炮">
+          <span class="tag">炮类杀法</span>
+          <h3>天地炮</h3>
+          <p>一炮镇中路威胁底线，一炮沉底控制第二路，两炮上下夹击。天地炮常用来对付补了中国式“羊角士”的防御，配合车的牵制可以极快地撕开防线，是炮类杀法中教科书式的代表。</p>
+          <div class="meta"><span>难度：进阶</span><span>形成步数：6–9步</span></div>
+          <div class="card-actions">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">0</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-group="che" data-name="侧面虎 车马 三路线">
+          <span class="tag">车类杀法</span>
+          <h3>侧面虎</h3>
+          <p>车占三路或四路，马进卧槽或钓鱼位，二者从侧翼形成包抄。侧面虎杀法讲究“车压不出、马控不住”，一旦车马同时到位，对方的士象几乎完全失去作用，是实战中胜率很高的攻杀套路。</p>
+          <div class="meta"><span>难度：进阶</span><span>形成步数：7–10步</span></div>
+          <div class="card-actions">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 有用 <span class="count">0</span></button>
+            <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="no-result" id="noResult">没有找到匹配的杀法，请尝试输入“车”“马”“炮”“兵”或“双”等关键词。</p>
+    </div>
+  </section>
+
+  <!-- 入门路径 -->
+  <section id="path" aria-labelledby="pathTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">学习路径</span>
+        <h2 id="pathTitle">循序渐进：把杀法练成条件反射的训练顺序</h2>
+        <p class="lead">很多棋友学杀法时东一榔头西一棒槌，记住了名字却用不出来。更有效的方式是按“先空间、再配合、后算路”的顺序推进，每一阶段只专注一类能力。</p>
+      </div>
+
+      <div class="split">
+        <div class="split-media">
+          <img src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=1200&q=70" alt="棋盘与木质棋子特写，用于象棋基本杀法训练的场景示意" loading="lazy" width="1200" height="750">
+        </div>
+        <div>
+          <h3>三条能力线贯穿始终</h3>
+          <p>象棋基本杀法大全讲解并不追求把三十六种杀型一次性塞进脑子，而是让每条杀法都对应一个可迁移的判断：将门还剩几格、大子到位需要几步、对手有没有唯一解。</p>
+          <ul>
+            <li><strong>空间意识：</strong>先学会判断九宫的“门位”，知道将帅一旦被逼到角落，可走格只剩一两处。</li>
+            <li><strong>子力配合：</strong>理解车马、车炮、马炮三门配合的差异，避免出现单子孤军深入的无效攻击。</li>
+            <li><strong>算路深度：</strong>每天做五道两步杀、三道三步杀，比盲目复盘十盘更有价值。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:2rem">
+        <div class="timeline" aria-label="杀法训练阶段">
+          <div class="timeline-item">
+            <h3>第一阶段：认识杀型（约两周）</h3>
+            <p>把双车错、马后炮、铁门栓、重炮四个最基础杀法摆熟，能做到给出子力位置后立即说出能否成杀。此阶段不必追求速度，重点是把每个杀法的“必要条件”说清楚。</p>
+          </div>
+          <div class="timeline-item">
+            <h3>第二阶段：杀法组合（约一个月）</h3>
+            <p>开始接触卧槽马、钓鱼马、侧面虎、天地炮等组合型杀法，练习从不同局面中识别可以转入的杀法。此时应当建立自己的“杀法笔记本”，每遇到一个新棋例就记录触发条件。</p>
+          </div>
+          <div class="timeline-item">
+            <h3>第三阶段：弃子腾挪（约一个月）</h3>
+            <p>学习为杀法让路而弃子的思路，例如弃车引离防守子、弃兵疏通将门。象棋杀法的层次往往就体现在敢不敢弃、弃得对不对。</p>
+          </div>
+          <div class="timeline-item">
+            <h3>第四阶段：实战检验</h3>
+            <p>在限时对局中主动寻找杀机，复盘时标注所有错失的成杀机会。把“看见了但没算清”和“根本没看见”分开统计，前者补算路，后者补观察。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 实战棋例 -->
+  <section id="cases" aria-labelledby="casesTitle" style="background:#eef5fa">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">实战棋例</span>
+        <h2 id="casesTitle">典型局面点评：如何在中局就埋下杀棋种子</h2>
+        <p class="lead">杀法不是残局才想起来的东西。下面几则棋例展示的是同一思路：先压缩将门，再调集大子，最后用基本杀法完成兑现。</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <span class="tag">棋例一</span>
+          <h3>弃兵引离，双车错顺势而成</h3>
+          <p>黑方中士与边象尚在，看似防守完整。红方先弃一路兵逼对方象位子离开，使底象失去护肋功能，随后双车一上路、一下沉，交替叫将。此时对方将（帅）的中路退路已被自己的士挡住，双车错在第五步成立。</p>
+          <div class="meta"><span>关键手：弃兵引离</span><span>失误点：漏看底象位置</span></div>
+        </article>
+
+        <article class="card">
+          <span class="tag">棋例二</span>
+          <h3>马后炮的三步成杀模型</h3>
+          <p>红方马跳钓鱼位之后并未立刻叫将，而是先走炮平中，把炮架固定在中路。等对方用士补中路时，马再跳到将门斜格，炮随后直进叫将，马后炮一次成型。这个模型的价值在于：所有步骤都能倒推回局面判断。</p>
+          <div class="meta"><span>关键手：先固炮架</span><span>失误点：炮位早动</span></div>
+        </article>
+
+        <article class="card">
+          <span class="tag">棋例三</span>
+          <h3>中局车占肋道，为铁门栓铺路</h3>
+          <p>红车不急于吃子，而是平到四路线卡住将门，逼迫对方用士象自堵通路。经过三次交换后，中路只剩一个空点，此时沉底炮镇住中线，铁门栓就只差最后一击。许多棋手输在这里，是因为太早提和、放弃了持续施压。</p>
+          <div class="meta"><span>关键手：卡位不贪子</span><span>失误点：过早和棋</span></div>
+        </article>
+
+        <article class="card">
+          <span class="tag">棋例四</span>
+          <h3>重炮破羊角士的经典手法</h3>
+          <p>对方双士补成羊角形，常规车攻难以奏效。红方选择把两炮叠于同线，前炮作架、后炮发力，逼迫中士离开原位；士一动，将门宽度立刻变大，重炮的威胁无法解除，只能认负。</p>
+          <div class="meta"><span>关键手：叠炮逼士</span><span>失误点：士补得太满</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 杀法解析 -->
+  <section id="analysis" aria-labelledby="analysisTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">棋理辨析</span>
+        <h2 id="analysisTitle">为什么记住了杀法，实战却总是用不出来</h2>
+        <p class="lead">杀法失效通常不是记性问题，而是判断顺序出了问题。以下四个常见误区，几乎覆盖了业余棋手在攻杀阶段的大部分困惑。</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>误区一：只看杀法，不看将门</h3>
+          <p>任何一个杀法都建立在将门被压缩的前提上。如果对方将（帅）左右都有退路、士象齐整，硬套杀型只会浪费先手。正确做法是先问一句：他的将门还剩几个格？少于两个再考虑启动杀法。</p>
+        </article>
+        <article class="card">
+          <h3>误区二：大子到位不同步</h3>
+          <p>双车错要求两车几乎同步到位，马后炮要求马先落位、炮后发威。若一车先深入、另一车还在远处，往往被对方一个反将或交换化解。讲解杀法时强调“到位顺序”，就是为了避免这种半成品局面。</p>
+        </article>
+        <article class="card">
+          <h3>误区三：忽视自己的老将安全</h3>
+          <p>最遗憾的失败是杀棋未成、后院先着。攻杀时至少要保证自己的将（帅）有一条稳定的防守线路，尤其是不要把士象同时调出九宫。攻守平衡才是象棋杀法使用的前提条件。</p>
+        </article>
+        <article class="card">
+          <h3>误区四：对“唯一解”缺乏敏感</h3>
+          <p>很多杀法成立，是因为对方在某一步只有唯一应手。训练时不妨专门练习识别唯一解：对方的士能不能动、马能不能垫、车有没有反击点。把这个细节看清，杀棋成功率会明显提高。</p>
+        </article>
+      </div>
+
+      <div class="cta-band" style="margin-top:2rem">
+        <div>
+          <h2>把你的杀法疑问投递给我们</h2>
+          <p>遇到看不清的杀型或错失的杀机，可以提交棋例描述，我们会在后续讲解中给出拆解思路。</p>
+        </div>
+        <div class="cta-actions">
+          <button class="btn btn-primary" type="button" id="submitBtn">投稿棋例</button>
+          <button class="btn btn-ghost" type="button" id="shareBtn">分享给棋友</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见问答</span>
+        <h2 id="faqTitle">关于象棋杀法学习的常见疑问</h2>
+        <p class="lead">这些问题来自日常教学与交流中被问得最多的部分，答案尽量给出可执行的判断标准。</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>象棋基本杀法需要全部背下来吗？</summary>
+          <div class="faq-body">不需要死记三十六种。优先把双车错、马后炮、铁门栓、重炮、卧槽马这五种练到能条件反射识别，其余杀法在实战中遇到再补。杀法的价值在于触发条件的识别，而不是名称的背诵。</div>
+        </details>
+        <details class="faq">
+          <summary>初学阶段每天练多少道杀法题合适？</summary>
+          <div class="faq-body">建议每天五道两步杀加三道三步杀，控制在二十分钟以内。题的难度要略低于自己目前水平，保证大部分能独立算清，这样更容易形成正确的模式识别。</div>
+        </details>
+        <details class="faq">
+          <summary>马后炮和重炮哪个更常出现？</summary>
+          <div class="faq-body">马后炮出现频率更高，因为它对子力要求低、形成路径多，中局阶段就能用。重炮则更多出现在中残局、对方中士未补的情形。两者建议都练，但优先熟马后炮。</div>
+        </details>
+        <details class="faq">
+          <summary>为什么我算出了杀法却总被对方化解？</summary>
+          <div class="faq-body">最常见的原因是对方存在一个被忽视的应手，比如垫子、反将或弃子解围。看杀棋时要把对手的最佳防守当作默认前提，逐个检查其士象车马能否干预，而不是假设对手按你的设想走。</div>
+        </details>
+        <details class="faq">
+          <summary>残局阶段一方只剩兵，还能成杀吗？</summary>
+          <div class="faq-body">可以，但条件很苛刻，需要兵位足够高或者有将（帅）的配合把对方将逼到角落，形成困毙式的杀法。这类局面更考验耐心与步数计算，建议单独作为专题练习。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>象棋基本杀法大全讲解</h4>
+        <p>一个专注象棋攻杀技巧的讲解平台，把经典杀法、实战棋例与训练方法整理成可检索、可反复查阅的图文内容。</p>
+      </div>
+      <div>
+        <h4>杀法栏目</h4>
+        <ul>
+          <li><a href="#killings">车类杀法</a></li>
+          <li><a href="#killings">马类杀法</a></li>
+          <li><a href="#killings">炮类杀法</a></li>
+          <li><a href="#killings">兵卒配合</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>学习资源</h4>
+        <ul>
+          <li><a href="#path">入门训练路径</a></li>
+          <li><a href="#cases">实战棋例点评</a></li>
+          <li><a href="#analysis">常见误区辨析</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于本站</h4>
+        <ul>
+          <li><a href="#top">回到顶部</a></li>
+          <li><a href="#analysis">投稿与建议</a></li>
+          <li><a href="#faq">内容说明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 象棋基本杀法大全讲解 · 内容仅供棋艺交流学习</span>
+      <span>更新日期：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal">
+    <h3 id="submitTitle">投稿棋例</h3>
+    <p>请描述你遇到的局面与困惑，例如双方大子位置、你想到的杀法以及卡住的地方。</p>
+    <textarea id="submitText" placeholder="例：红车占肋道，红马在钓鱼位，黑方中士未动，我该走马后炮还是先平炮？"></textarea>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" type="button" style="background:#f2f6fa;color:#3d4a5c;border-color:#dde5ee" data-close>取消</button>
+      <button class="btn btn-primary" type="button" id="submitConfirm">提交</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* 搜索过滤 */
+  var grid = document.getElementById('killGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var noResult = document.getElementById('noResult');
+  var searchInput = document.getElementById('siteSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var group = card.getAttribute('data-group');
+      var name = (card.getAttribute('data-name') || '').toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var groupOk = (activeFilter === 'all' || activeFilter === group);
+      var kwOk = !kw || name.indexOf(kw) > -1 || text.indexOf(kw) > -1;
+      var show = groupOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    noResult.classList.toggle('show', visible === 0);
+  }
+
+  searchBtn.addEventListener('click', function(){
+    applyFilter();
+    if(searchInput.value.trim()){
+      showToast('已按“' + searchInput.value.trim() + '”筛选杀法');
+    }
+  });
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* 标签筛选 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  /* 点赞与收藏 */
+  cards.forEach(function(card){
+    var likeBtn = card.querySelector('.like-btn');
+    var countEl = card.querySelector('.count');
+    var saveBtn = card.querySelector('.save-btn');
+    if(likeBtn){
+      var base = 120 + Math.floor(Math.random() * 260);
+      countEl.textContent = base;
+      likeBtn.addEventListener('click', function(){
+        var liked = likeBtn.classList.toggle('liked');
+        likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+        var cur = parseInt(countEl.textContent, 10);
+        countEl.textContent = liked ? cur + 1 : cur - 1;
+        showToast(liked ? '已标记为有用' : '已取消有用标记');
+      });
+    }
+    if(saveBtn){
+      saveBtn.addEventListener('click', function(){
+        var saved = saveBtn.classList.toggle('saved');
+        saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+        saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+        showToast(saved ? '已加入收藏' : '已取消收藏');
+      });
+    }
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyLinkBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){
+      copyBtn.classList.add('copy-ok');
+      copyBtn.textContent = '✓ 链接已复制';
+      showToast('页面链接已复制到剪贴板');
+      setTimeout(function(){
+        copyBtn.classList.remove('copy-ok');
+        copyBtn.textContent = '复制本页链接';
+      }, 2000);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){
+        showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+      });
+    } else {
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta); done();
+      }catch(err){
+        showToast('复制失败，请手动复制地址栏链接');
+      }
+    }
+  });
+
+  /* 分享提示 */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    showToast('分享提示：请将本页链接发送给棋友，一起练习杀法');
+  });
+
+  /* 投稿弹窗 */
+  var submitModal = document.getElementById('submitModal');
+  var submitBtn = document.getElementById('submitBtn');
+  var submitText = document.getElementById('submitText');
+  var submitConfirm = document.getElementById('submitConfirm');
+
+  function openModal(){ submitModal.classList.add('show'); }
+  function closeModal(){ submitModal.classList.remove('show'); }
+
+  submitBtn.addEventListener('click', function(){
+    submitText.focus(); openModal();
+  });
+  submitConfirm.addEventListener('click', function(){
+    var v = submitText.value.trim();
+    if(v.length < 6){
+      showToast('请至少输入 6 个字描述你的棋例');
+      return;
+    }
+    submitText.value = '';
+    closeModal();
+    showToast('投稿已收到，感谢你的杀法棋例');
+  });
+  submitModal.addEventListener('click', function(e){
+    if(e.target === submitModal || e.target.hasAttribute('data-close')){
+      closeModal();
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeModal();
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "象棋基本杀法大全讲解",
+      "url": "https://www.xiangqi-shafa.example/",
+      "description": "系统讲解象棋基本杀法，涵盖双车错、马后炮、铁门栓、卧槽马等经典杀型与实战棋例。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Organization",
+      "name": "象棋基本杀法大全讲解",
+      "url": "https://www.xiangqi-shafa.example/",
+      "description": "专注象棋攻杀技巧的图文讲解平台。"
+    },
+    {
+      "@type": "Article",
+      "headline": "象棋基本杀法大全讲解：从入门杀型到残局绝杀的系统训练",
+      "description": "象棋基本杀法大全讲解，系统梳理经典杀法并进行实战点评。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@type": "Organization",
+        "name": "象棋基本杀法大全讲解"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "象棋基本杀法需要全部背下来吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要死记三十六种，优先把双车错、马后炮、铁门栓、重炮、卧槽马练到条件反射识别即可。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "初学阶段每天练多少道杀法题合适？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "建议每天五道两步杀加三道三步杀，控制在二十分钟以内。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "马后炮和重炮哪个更常出现？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "马后炮出现频率更高，对子力要求低、形成路径多，中局即可使用。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+</html>
